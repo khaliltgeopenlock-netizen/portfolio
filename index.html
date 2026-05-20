@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EliteDev Studio | Professional Freelancer Portfolio</title>
+    <!-- Google Fonts & Font Awesome for premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafcff;
+            color: #0a192f;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef2f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c7da0;
+            border-radius: 12px;
+        }
+
+        /* Glass morphism & modern gradients */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+        }
+
+        /* section containers */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0a2b3e, #1e6f5c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1f3b4c;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #2c7da0;
+        }
+        .btn-outline-light {
+            border: 1.5px solid #2c7da0;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            background: transparent;
+            font-weight: 600;
+            color: #2c7da0;
+            transition: 0.2s;
+        }
+        .btn-outline-light:hover {
+            background: #2c7da0;
+            color: white;
+        }
+
+        /* Hero section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 85vh;
+            padding: 3rem 0 5rem;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #e0f2fe;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #0369a1;
+            margin-bottom: 1.5rem;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(to right, #0a2b3e, #1e6f5c, #2c7da0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #2c3e4e;
+            max-width: 90%;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e6f5c;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: #1e6f5c;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 14px -6px rgba(30,111,92,0.3);
+        }
+        .btn-primary:hover {
+            background: #0e5a49;
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #1e6f5c;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #1e6f5c;
+            transition: 0.25s;
+        }
+        .btn-secondary:hover {
+            background: #eef2f0;
+            transform: translateY(-2px);
+        }
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        .floating-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 30px 40px -20px rgba(0,0,0,0.2);
+            width: 280px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transform: rotate(2deg);
+            transition: 0.4s;
+        }
+        .floating-card:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        .code-icon {
+            font-size: 2.5rem;
+            color: #2c7da0;
+            margin-bottom: 1rem;
+        }
+        .rating {
+            color: #f4b942;
+            letter-spacing: 2px;
+        }
+
+        /* Services Section */
+        .section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .section-sub {
+            text-align: center;
+            color: #5e6f8d;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+            border: 1px solid #edf2f7;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #cbd5e1;
+            box-shadow: 0 25px 30px -12px rgba(30,111,92,0.12);
+        }
+        .service-icon {
+            font-size: 2.6rem;
+            margin-bottom: 1.2rem;
+            color: #1e6f5c;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .service-card p {
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        /* portfolio showpiece */
+        .showcase {
+            background: linear-gradient(145deg, #f4f9fe 0%, #eef2fa 100%);
+            border-radius: 3rem;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+        }
+        .showcase-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .showcase-text {
+            flex: 1;
+        }
+        .showcase-gallery {
+            flex: 1;
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+        }
+        .mock-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            width: 130px;
+            text-align: center;
+            box-shadow: 0 12px 18px -8px rgba(0,0,0,0.1);
+        }
+        .mock-card i {
+            font-size: 2.2rem;
+            color: #2c7da0;
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .testi-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.8rem;
+            box-shadow: 0 10px 18px -10px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf2;
+        }
+        .testi-card i.fa-quote-left {
+            color: #b9d8e8;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .testi-card p {
+            font-style: italic;
+            margin: 1rem 0;
+            color: #2d3e50;
+        }
+        .client-name {
+            font-weight: 800;
+            margin-top: 1rem;
+        }
+        .client-title {
+            font-size: 0.8rem;
+            color: #5f7f9e;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: #0a2b3e;
+            border-radius: 2.5rem;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+            margin: 2rem 0 3rem;
+        }
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .cta-btn {
+            background: #f4b942;
+            color: #0a2b3e;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            border: none;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+        .cta-btn:hover {
+            background: #ffcd74;
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #e2edf2;
+            padding: 2rem 0;
+            text-align: center;
+            color: #5e6f8d;
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .container {
+                padding: 0 1.5rem;
+            }
+            .hero-stats {
+                justify-content: space-between;
+            }
+        }
+        .pulse {
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(30,111,92,0.2); }
+            70% { box-shadow: 0 0 0 12px rgba(30,111,92,0); }
+            100% { box-shadow: 0 0 0 0 rgba(30,111,92,0); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">✨ EliteDev Studio</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Portfolio</a>
+        <a href="#" class="btn-outline-light">Contact</a>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-code"></i> Top-Rated Freelancer</span>
+                <h1>Websites that <br> Convert & Inspire</h1>
+                <p>Modern, blazing-fast, and stunning UI/UX — I craft digital experiences that elevate brands. 150+ successful projects delivered worldwide.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>150+</h3><span>Projects</span></div>
+                    <div class="stat-item"><h3>98%</h3><span>Satisfaction</span></div>
+                    <div class="stat-item"><h3>24/7</h3><span>Support</span></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-primary" id="hireBtn">Hire Me Now <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn-secondary">View Portfolio</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card glass-card pulse">
+                    <div class="code-icon"><i class="fab fa-react"></i> + <i class="fab fa-js"></i></div>
+                    <h3>Full-Stack Expert</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p style="margin-top: 12px;">"Delivered high-end dashboard in 2 weeks"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="container section">
+        <div class="section-title">Premium Services <i class="fas fa-crown" style="color:#f4b942;"></i></div>
+        <div class="section-sub">High-performance web solutions tailored for your business growth</div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-globe"></i></div>
+                <h3>Web Development</h3>
+                <p>Custom responsive websites, SPAs, and enterprise-level platforms with modern frameworks.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                <h3>UI/UX Design</h3>
+                <p>Stunning, intuitive interfaces designed to convert visitors into loyal customers.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Performance SEO</h3>
+                <p>Lightning-fast load times + on-page SEO: boost rankings and user experience.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-store"></i></div>
+                <h3>E‑commerce Solutions</h3>
+                <p>Secure, scalable online stores with payment gateways and inventory systems.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Showcase / Portfolio Highlight -->
+    <div class="container">
+        <div class="showcase">
+            <div class="showcase-flex">
+                <div class="showcase-text">
+                    <h2 style="font-size: 1.9rem; margin-bottom: 1rem;">Latest Masterpieces</h2>
+                    <p>From sleek corporate websites to immersive creative platforms. Every project is pixel-perfect and performance-optimized.</p>
+                    <button class="btn-primary" style="margin-top: 1.2rem; background:#2c7da0;">Explore full gallery <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="showcase-gallery">
+                    <div class="mock-card"><i class="fab fa-figma"></i><br>Design</div>
+                    <div class="mock-card"><i class="fab fa-vuejs"></i><br>Vue.js</div>
+                    <div class="mock-card"><i class="fab fa-react"></i><br>React</div>
+                    <div class="mock-card"><i class="fab fa-node-js"></i><br>Node.js</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="container section">
+        <div class="section-title">What Clients Say <i class="fas fa-comment-dots"></i></div>
+        <div class="section-sub">Trusted by startups, agencies, and global brands</div>
+        <div class="testimonial-grid">
+            <div class="testi-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"Absolutely phenomenal work! The website exceeded our expectations and the UX is brilliant. Highly recommend for any complex project."</p>
+                <div class="client-name">— Sarah Johnson</div>
+                <div class="client-title">Creative Director, Lumina</div>
+            </div>
+            <div class="testi-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"One of the best freelancers I've worked with. Fast delivery, clean code, and great communication. 10/10 would hire again."</p>
+                <div class="client-name">— Michael Chen</div>
+                <div class="client-title">Founder, TechFlow</div>
+            </div>
+            <div class="testi-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"The attention to detail and creative design sense is unmatched. Our conversion rates increased by 40% after launch!"</p>
+                <div class="client-name">— Elena Rossi</div>
+                <div class="client-title">Marketing Lead, Vesta</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action for freelancer pitch -->
+    <div class="container">
+        <div class="cta-section">
+            <h2>Ready to elevate your digital presence? 🚀</h2>
+            <p style="margin-bottom: 0.5rem;">Let's build something extraordinary together. Get a free consultation & quote!</p>
+            <button class="cta-btn" id="ctaContactBtn"><i class="fas fa-paper-plane"></i> Start Your Project</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 EliteDev Studio — Premium Web Craftsmanship. Ready to impress on Freelancer.com</p>
+        <div style="margin-top: 0.8rem;">
+            <i class="fab fa-linkedin" style="margin: 0 8px;"></i>
+            <i class="fab fa-github" style="margin: 0 8px;"></i>
+            <i class="fab fa-twitter" style="margin: 0 8px;"></i>
+            <i class="fab fa-upwork" style="margin: 0 8px;"></i>
+        </div>
+    </div>
+</footer>
+
+<!-- Sweet Alert-like simple modal simulation + Interactive Effects -->
+<script>
+    // Smooth interactions for "Hire Me" and CTA to show a professional demo message.
+    function showMessage(title, msg) {
+        // Create a lightweight modal with nice styling (no external lib)
+        const existingModal = document.querySelector('.custom-modal');
+        if(existingModal) existingModal.remove();
+
+        const modalDiv = document.createElement('div');
+        modalDiv.className = 'custom-modal';
+        modalDiv.style.cssText = `
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease;
+        `;
+        const card = document.createElement('div');
+        card.style.cssText = `
+            background: white;
+            border-radius: 2rem;
+            max-width: 400px;
+            width: 85%;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+            font-family: 'Inter', sans-serif;
+        `;
+        card.innerHTML = `
+            <i class="fas fa-check-circle" style="font-size: 3rem; color: #1e6f5c; margin-bottom: 1rem;"></i>
+            <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">${title}</h3>
+            <p style="color: #2d3e50; line-height: 1.5;">${msg}</p>
+            <button id="closeModalBtn" style="background: #0a2b3e; color: white; border: none; margin-top: 1.5rem; padding: 0.6rem 1.5rem; border-radius: 40px; font-weight: bold; cursor: pointer;">Got it</button>
+        `;
+        modalDiv.appendChild(card);
+        document.body.appendChild(modalDiv);
+
+        const closeBtn = document.getElementById('closeModalBtn');
+        const closeModal = () => modalDiv.remove();
+        closeBtn.addEventListener('click', closeModal);
+        modalDiv.addEventListener('click', (e) => { if(e.target === modalDiv) closeModal(); });
+    }
+
+    // Hire button events + CTA button
+    const hireBtn = document.getElementById('hireBtn');
+    const ctaBtn = document.getElementById('ctaContactBtn');
+
+    if(hireBtn) {
+        hireBtn.addEventListener('click', () => {
+            showMessage('🤝 Let’s collaborate!', 'Thank you for your interest! I respond within 2 hours. Ready to deliver a world-class website that gets results. Send me a message on Freelancer to kickstart your project.');
+        });
+    }
+    if(ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+            showMessage('✨ Exclusive Freelancer Deal', 'Get 15% off your first project & free SEO audit. Contact me now to discuss your vision — I’ll provide a tailored quote within 24h!');
+        });
+    }
+
+    // Also add hover effect on service cards and smooth scroll for anchor links (optional)
+    const allButtons = document.querySelectorAll('.btn-primary, .btn-secondary, .cta-btn');
+    allButtons.forEach(btn => {
+        if(!btn.id || (btn.id !== 'hireBtn' && btn.id !== 'ctaContactBtn')) {
+            // For portfolio & view portfolio we simulate a small toast
+            if(btn.innerText.includes('Portfolio') || btn.innerText.includes('Explore')) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showMessage('🌟 Portfolio Preview', 'Over 50 stunning projects ready to showcase. From dynamic dashboards to creative agencies — quality guaranteed! Contact me for live demo links.');
+                });
+            }
+        }
+    });
+
+    // Additional feature: dynamic background on scroll? add a subtle effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if(window.scrollY > 50) {
+            navbar.style.boxShadow = '0 8px 25px -6px rgba(0,0,0,0.08)';
+            navbar.style.background = 'rgba(255,255,255,0.98)';
+        } else {
+            navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.02)';
+            navbar.style.background = 'rgba(255,255,255,0.96)';
+        }
+    });
+
+    // Add a ripple effect on cards to emphasize 'modern'
+    const serviceCards = document.querySelectorAll('.service-card, .testi-card');
+    serviceCards.forEach(card => {
+        card.addEventListener('click', () => {
+            // just a playful micro interaction: no action needed, but gives feedback feeling
+            card.style.transition = 'transform 0.1s ease';
+            card.style.transform = 'scale(0.99)';
+            setTimeout(() => { card.style.transform = ''; }, 150);
+        });
+    });
+
+    // One more: floating card pulse is already set
+    console.log('Freelancer-ready premium portfolio — جذاب و احترافي');
+</script>
+
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .custom-modal button {
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .custom-modal button:hover {
+        background: #1e6f5c !important;
+    }
+    .service-card, .testi-card, .floating-card {
+        cursor: default;
+    }
+    .btn-primary, .btn-secondary, .cta-btn {
+        cursor: pointer;
+    }
+    .btn-primary:active, .btn-secondary:active {
+        transform: scale(0.97);
+    }
+</style>
+</body>
+</html>
